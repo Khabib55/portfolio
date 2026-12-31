@@ -12,10 +12,16 @@ function formatDuree(secondes) {
 // Gère chaque vignette vidéo
 document.querySelectorAll(".thumb video").forEach(video => {
   const etiquette = video.parentElement.querySelector(".dur");
-
-  video.addEventListener("loadedmetadata", () => {
+  const afficherDuree = () => {
     etiquette.textContent = formatDuree(video.duration);
-  });
+  };
+
+  // Les métadonnées peuvent déjà être chargées quand le script démarre
+  if (video.readyState >= 1) {
+    afficherDuree();
+  } else {
+    video.addEventListener("loadedmetadata", afficherDuree);
+  }
 
   // Masque la durée pendant la lecture, la réaffiche en pause
   video.addEventListener("play", () => etiquette.hidden = true);
@@ -35,5 +41,4 @@ if (formulaire) {
 
     formulaire.reset(); // vide tous les champs
   });
-}
 }
